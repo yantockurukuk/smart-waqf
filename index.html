@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d32">
+<title>Smart Waqf Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">W</div><div><div class="brand">SMART WAQF</div><div class="subbrand">MANAGEMENT SYSTEM</div></div></div>
+ <h1>Kelola Wakaf,<br>Bangun Manfaat.</h1>
+ <p class="intro">Platform simulasi untuk mencatat, memantau, dan mengevaluasi pengelolaan aset wakaf secara terstruktur dan transparan.</p>
+</header>
+<main>
+ <nav class="nav" aria-label="Navigasi">
+  <button class="active" data-tab="dashboard">Dashboard</button><button data-tab="assets">Data Aset</button><button data-tab="add">Tambah Aset</button><button data-tab="report">Laporan</button>
+ </nav>
+ <section id="dashboard">
+  <div class="cards">
+   <div class="card"><div class="metric-icon">🏛️</div><div class="metric-label">Jumlah Aset</div><div class="metric" id="count">0</div></div>
+   <div class="card"><div class="metric-icon">💰</div><div class="metric-label">Total Nilai Aset</div><div class="metric" id="total">Rp0</div></div>
+   <div class="card"><div class="metric-icon">📈</div><div class="metric-label">Pendapatan Bulanan</div><div class="metric" id="income">Rp0</div></div>
+   <div class="card"><div class="metric-icon">✅</div><div class="metric-label">Aset Produktif</div><div class="metric" id="productive">0</div></div>
+  </div>
+  <div class="panel">
+   <div class="section-head"><div><h2>Ringkasan Produktivitas</h2><div class="muted">Perbandingan aset produktif dan belum produktif.</div></div></div>
+   <div style="display:flex;justify-content:space-between"><span class="muted">Aset produktif</span><strong id="prod-label">0 aset</strong></div>
+   <div class="progress"><span id="prod-bar" style="width:0%"></span></div><div class="muted" id="prod-percent">0% dari seluruh aset</div>
+  </div>
+  <div class="panel"><h2>Aset Terdaftar</h2><div class="muted">Ringkasan data aset dalam simulasi.</div><div id="recent"></div></div>
+ </section>
+ <section id="assets" class="hidden">
+  <div class="panel"><div class="section-head"><div><h2>Daftar Aset Wakaf</h2><div class="muted">Kelola data aset yang sudah dicatat.</div></div><button class="primary" onclick="showTab('add')">+ Tambah</button></div><div id="asset-table"></div></div>
+ </section>
+ <section id="add" class="hidden">
+  <div class="panel"><h2>Tambah Data Aset Wakaf</h2><p class="muted">Isi formulir berikut untuk memasukkan aset ke dalam simulasi.</p>
+   <form id="asset-form">
+    <div class="full"><label for="name">Nama aset</label><input id="name" required placeholder="Contoh: Tanah Wakaf Masjid"></div>
+    <div><label for="type">Jenis aset</label><select id="type"><option>Tanah</option><option>Bangunan</option><option>Kendaraan</option><option>Uang Tunai</option><option>Lainnya</option></select></div>
+    <div><label for="status">Status aset</label><select id="status"><option>Produktif</option><option>Belum Produktif</option></select></div>
+    <div><label for="value">Nilai aset (Rp)</label><input id="value" type="number" min="1" required placeholder="Contoh: 100000000"></div>
+    <div><label for="monthly">Pendapatan per bulan (Rp)</label><input id="monthly" type="number" min="0" value="0" required></div>
+    <div class="full"><button class="primary" type="submit">Simpan Aset</button><div id="form-message" class="notice hidden"></div></div>
+   </form>
+  </div>
+ </section>
+ <section id="report" class="hidden">
+  <div class="panel"><h2>Laporan Pengelolaan Wakaf</h2><p class="muted">Rekapitulasi berdasarkan data simulasi yang tersimpan di browser ini.</p>
+   <div class="report-grid">
+    <div class="report-box"><span class="muted">Total nilai aset</span><b id="r-total">Rp0</b></div>
+    <div class="report-box"><span class="muted">Jumlah aset</span><b id="r-count">0</b></div>
+    <div class="report-box"><span class="muted">Aset produktif</span><b id="r-prod">0</b></div>
+    <div class="report-box"><span class="muted">Aset belum produktif</span><b id="r-idle">0</b></div>
+    <div class="report-box"><span class="muted">Pendapatan per bulan</span><b id="r-income">Rp0</b></div>
+    <div class="report-box"><span class="muted">Estimasi pendapatan per tahun</span><b id="r-year">Rp0</b></div>
+   </div>
+   <button class="primary" style="margin-top:15px" onclick="downloadReport()">Unduh Laporan (.txt)</button>
+  </div>
+ </section>
+ <div class="notice">Catatan: aplikasi ini merupakan prototipe simulasi. Data awal adalah data contoh, bukan data aset wakaf sebenarnya. Data yang ditambahkan tersimpan di browser/perangkat yang digunakan.</div>
+</main>
+<footer>Smart Waqf Management · Prototipe Simulasi Pengelolaan Aset Wakaf</footer>
+<script src="script.js"></script>
+</body>
+</html>
